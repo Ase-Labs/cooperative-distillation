@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cooperative-distillation round hypothesis (plan section 7.2)",
+  "type": "object",
+  "required": [
+    "hypothesis",
+    "target_skill",
+    "planned_examples",
+    "teaching_strategy",
+    "expected_effect",
+    "risk"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "round_id": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 8
+    },
+    "target_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planned_examples": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "teaching_strategy": {
+      "type": "string",
+      "minLength": 3
+    },
+    "expected_effect": {
+      "type": "string",
+      "minLength": 4
+    },
+    "risk": {
+      "type": "string",
+      "minLength": 4
+    }
+  }
+}

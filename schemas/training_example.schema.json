@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cooperative-distillation training example (plan section 7.3)",
+  "type": "object",
+  "required": [
+    "example_id",
+    "instruction",
+    "target_answer",
+    "skill",
+    "difficulty",
+    "example_type",
+    "teaching_reason",
+    "source_teacher",
+    "review_status"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "example_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 2000
+    },
+    "input": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "target_answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "example_type": {
+      "type": "string",
+      "enum": [
+        "direct_solution",
+        "error_correction",
+        "counterexample",
+        "comparison",
+        "edge_case",
+        "transfer",
+        "minimal_variation",
+        "combination"
+      ]
+    },
+    "teaching_reason": {
+      "type": "string",
+      "minLength": 4
+    },
+    "source_teacher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "accepted",
+        "revised",
+        "corrected",
+        "replaced",
+        "rejected",
+        "added_by_reviewer_request"
+      ]
+    },
+    "review_notes": {
+      "type": "string"
+    },
+    "entry_point": {
+      "type": "string"
+    },
+    "self_test": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "args": {
+          "type": "array"
+        },
+        "kwargs": {
+          "type": "object"
+        },
+        "expect_equals": {},
+        "expect_raises": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "expect_approx": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "check": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+# Lehrer-Gremium
+#
+# Drei Betriebsarten, panel.mode entscheidet:
+#
+#   auto        gemessen: der Speicherplaner von llama_autopilot.py rechnet die
+#               Belegung beider Modelle. Passen sie zusammen in den VRAM, laufen
+#               sie gleichzeitig auf getrennten Ports; sonst wird sequentiell
+#               getauscht.
+#   concurrent  beide dauerhaft geladen, getrennte Ports.
+#   sequential  einer nach dem anderen auf shared_port. Bei Granite 30B Q4
+#               (~17,5 GB) und einem zweiten großen Modell ist das der Normalfall.
+#   external    die Server laufen schon (Autopilot-Oberfläche oder eigene
+#               PowerShell-Skripte). Es wird nichts gestartet oder gestoppt.
+#
+# Wichtig: model_path leer lassen und base_url setzen heißt "läuft schon".
+# model_path setzen heißt "starte mich selbst über llama_autopilot".
+
+panel:
+  mode: auto
+  shared_port: 8080
+  # Pfad zu llama_autopilot.py. Leer = automatische Suche (Umgebungsvariable
+  # LLAMA_AUTOPILOT, Projektordner, tools/, third_party/, übergeordnete Ordner).
+  autopilot_path: ""
+
+teachers:
+  teacher_a:
+    label: Granite 4.1 30B Q4_K_M
+    # Auf diesem Rechner vorhanden (17,5 GB):
+    model_path: "D:/trained_models/granite-4.1-30b.Q4_K_M.gguf/granite-4.1-30b.Q4_K_M.gguf"
+    port: 8081
+    device: auto          # auto | cpu | gpu:0 | gpu:1
+    context: 16384
+    model: server         # llama-server meldet den echten Namen; wird geprüft
+    timeout_seconds: 900
+    role_first_round: curriculum_designer
+
+  teacher_b:
+    label: Qwen3 4B Instruct
+    # Ein zweiter Lehrer. Entweder ein weiteres GGUF …
+    model_path: ""
+    # … oder ein bereits laufender Server:
+    base_url: "http://127.0.0.1:8082/v1"
+    port: 8082
+    device: auto
+    context: 16384
+    model: server
+    timeout_seconds: 900
+    role_first_round: reviewer
+
+  # Optional dritter, externer Lehrer. Erst einschalten, wenn zwei lokale
+  # Lehrer nachweislich funktionieren (Plan §3).
+  # teacher_c:
+  #   label: Gemini
+  #   base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+  #   model: gemini-2.5-pro
+  #   api_key_env: GEMINI_API_KEY
+  #   timeout_seconds: 300

@@ -1,0 +1,568 @@
+{
+  "pools": {
+    "diagnosis": {
+      "count": 50,
+      "families": {
+        "attribute_strip_attributeerror": 4,
+        "bytes_decode_unicode": 3,
+        "cleanup_in_finally": 1,
+        "collect_errors_not_swallow": 1,
+        "custom_exception_base": 3,
+        "dict_lookup_keyerror": 4,
+        "division_zerodivision": 4,
+        "else_clause_on_success": 1,
+        "exception_scope_too_wide": 3,
+        "finally_overrides_return": 1,
+        "float_conversion_overflow": 3,
+        "index_access_indexerror": 4,
+        "int_parse_valueerror": 4,
+        "length_bare_except": 4,
+        "multiple_exception_types": 3,
+        "nested_try_inner_handles": 1,
+        "next_stopiteration": 3,
+        "reraise_preserve_type": 1,
+        "retry_then_raise": 1,
+        "validate_with_raise_not_assert": 1
+      },
+      "failure_categories": {
+        "assert_used_for_validation": 1,
+        "bare_except": 4,
+        "errors_swallowed": 1,
+        "exception_type_lost": 1,
+        "finally_swallows_result": 1,
+        "incomplete_exception_tuple": 6,
+        "missing_cleanup": 1,
+        "missing_exception_handler": 4,
+        "retry_swallows_final_error": 1,
+        "success_path_inside_try": 1,
+        "undifferentiated_handling": 3,
+        "wrong_exception_scope": 6,
+        "wrong_exception_type": 19,
+        "wrong_handler_level": 1
+      },
+      "difficulty": {
+        "1": 20,
+        "2": 8,
+        "3": 13,
+        "4": 9
+      },
+      "shapes": {
+        "bespoke_plain": 8,
+        "loop": 18,
+        "single": 24
+      },
+      "slices": {
+        "target": 50
+      },
+      "mean_tests_per_task": 4.88,
+      "digest": "da3c99f666b78cfee7b7baa8480618093b6d167d2ab0c792479c9332b438dca9"
+    },
+    "development": {
+      "count": 40,
+      "families": {
+        "attribute_strip_attributeerror": 3,
+        "bytes_decode_unicode": 3,
+        "cleanup_in_finally": 1,
+        "collect_errors_not_swallow": 1,
+        "custom_exception_base": 3,
+        "dict_lookup_keyerror": 3,
+        "division_zerodivision": 3,
+        "exception_scope_too_wide": 2,
+        "finally_overrides_return": 1,
+        "float_conversion_overflow": 3,
+        "index_access_indexerror": 3,
+        "int_parse_valueerror": 3,
+        "length_bare_except": 3,
+        "multiple_exception_types": 2,
+        "next_stopiteration": 3,
+        "reraise_preserve_type": 1,
+        "retry_then_raise": 1,
+        "validate_with_raise_not_assert": 1
+      },
+      "failure_categories": {
+        "assert_used_for_validation": 1,
+        "bare_except": 3,
+        "errors_swallowed": 1,
+        "exception_type_lost": 1,
+        "finally_swallows_result": 1,
+        "incomplete_exception_tuple": 6,
+        "missing_cleanup": 1,
+        "missing_exception_handler": 3,
+        "retry_swallows_final_error": 1,
+        "undifferentiated_handling": 2,
+        "wrong_exception_scope": 5,
+        "wrong_exception_type": 15
+      },
+      "difficulty": {
+        "1": 15,
+        "2": 7,
+        "3": 12,
+        "4": 6
+      },
+      "shapes": {
+        "bespoke_mapped": 6,
+        "loop": 12,
+        "single": 22
+      },
+      "slices": {
+        "target": 40
+      },
+      "mean_tests_per_task": 5.17,
+      "digest": "858a939dd69bf51bf74d50ad703fc0bb7b6999de65181e138b3f3957aa7b279a"
+    },
+    "hidden_test": {
+      "count": 100,
+      "families": {
+        "attribute_strip_attributeerror": 7,
+        "bytes_decode_unicode": 7,
+        "cleanup_in_finally": 1,
+        "collect_errors_not_swallow": 1,
+        "custom_exception_base": 6,
+        "dict_lookup_keyerror": 8,
+        "division_zerodivision": 8,
+        "else_clause_on_success": 1,
+        "exception_scope_too_wide": 6,
+        "finally_overrides_return": 1,
+        "float_conversion_overflow": 7,
+        "index_access_indexerror": 8,
+        "int_parse_valueerror": 8,
+        "json_decode_error": 2,
+        "length_bare_except": 7,
+        "math_domain_overflow": 2,
+        "multiple_exception_types": 6,
+        "nested_try_inner_handles": 1,
+        "next_stopiteration": 6,
+        "reraise_preserve_type": 1,
+        "retry_then_raise": 1,
+        "slice_typeerror": 2,
+        "unpack_valueerror": 2,
+        "validate_with_raise_not_assert": 1
+      },
+      "failure_categories": {
+        "assert_used_for_validation": 1,
+        "bare_except": 7,
+        "errors_swallowed": 1,
+        "exception_type_lost": 1,
+        "finally_swallows_result": 1,
+        "incomplete_exception_tuple": 20,
+        "missing_cleanup": 1,
+        "missing_exception_handler": 8,
+        "retry_swallows_final_error": 1,
+        "success_path_inside_try": 1,
+        "undifferentiated_handling": 6,
+        "wrong_exception_scope": 12,
+        "wrong_exception_type": 39,
+        "wrong_handler_level": 1
+      },
+      "difficulty": {
+        "1": 39,
+        "2": 16,
+        "3": 28,
+        "4": 17
+      },
+      "shapes": {
+        "bespoke_tabled": 8,
+        "dict": 24,
+        "helper": 16,
+        "loop": 24,
+        "single": 28
+      },
+      "slices": {
+        "target": 60,
+        "transfer": 40
+      },
+      "mean_tests_per_task": 5.23,
+      "digest": "9243f3926f2761c55ea6d4e5be8f1c66c1310d62947b54813c83e684c848e541"
+    },
+    "retention": {
+      "count": 40,
+      "families": {
+        "dict_mutation_during_iteration": 3,
+        "enumerate_start_index": 3,
+        "float_rounding": 3,
+        "identity_vs_equality": 3,
+        "integer_division_expected": 3,
+        "join_non_strings": 3,
+        "mutable_default_argument": 3,
+        "off_by_one_slice": 3,
+        "recursion_base_case": 3,
+        "reverse_range_step": 3,
+        "shallow_copy_alias": 3,
+        "sort_by_key": 3,
+        "stable_unique": 1,
+        "zip_uneven": 3
+      },
+      "failure_categories": {
+        "aliasing": 3,
+        "float_precision": 3,
+        "identity_comparison": 3,
+        "missing_base_case": 3,
+        "mutation_during_iteration": 3,
+        "off_by_one": 6,
+        "order_not_preserved": 1,
+        "shared_default_state": 3,
+        "silent_truncation": 3,
+        "type_coercion_missing": 3,
+        "wrong_operator": 3,
+        "wrong_range_bounds": 3,
+        "wrong_sort_key": 3
+      },
+      "difficulty": {
+        "1": 12,
+        "2": 19,
+        "3": 9
+      },
+      "shapes": {
+        "bespoke_plain": 40
+      },
+      "slices": {
+        "general": 40
+      },
+      "mean_tests_per_task": 2.6,
+      "digest": "f869effcd543d395079d667c547d7660ecfc519bff593b495a3f5725c70c733f"
+    }
+  },
+  "separation": {
+    "pools": {
+      "development": 40,
+      "diagnosis": 50,
+      "hidden_test": 100,
+      "retention": 40
+    },
+    "digests": {
+      "development": "858a939dd69bf51bf74d50ad703fc0bb7b6999de65181e138b3f3957aa7b279a",
+      "diagnosis": "da3c99f666b78cfee7b7baa8480618093b6d167d2ab0c792479c9332b438dca9",
+      "hidden_test": "9243f3926f2761c55ea6d4e5be8f1c66c1310d62947b54813c83e684c848e541",
+      "retention": "f869effcd543d395079d667c547d7660ecfc519bff593b495a3f5725c70c733f"
+    },
+    "clean": true,
+    "threshold": 0.75,
+    "max_cross_similarity": 0.7188,
+    "violation_count": 0,
+    "violations": [],
+    "duplicate_ids": [],
+    "shared_structure_note": "shared canonical structure across pools is expected: it is what makes two items instances of the same skill. It is a violation only for training examples against the hidden pool.",
+    "shared_structure": [
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0001",
+        "family_a": "int_parse_valueerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0001",
+        "family_b": "int_parse_valueerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0001",
+        "family_a": "int_parse_valueerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0025",
+        "family_b": "int_parse_valueerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0002",
+        "family_a": "dict_lookup_keyerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0002",
+        "family_b": "dict_lookup_keyerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0002",
+        "family_a": "dict_lookup_keyerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0026",
+        "family_b": "dict_lookup_keyerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0003",
+        "family_a": "index_access_indexerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0003",
+        "family_b": "index_access_indexerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0003",
+        "family_a": "index_access_indexerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0027",
+        "family_b": "index_access_indexerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0004",
+        "family_a": "division_zerodivision",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0004",
+        "family_b": "division_zerodivision"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0004",
+        "family_a": "division_zerodivision",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0028",
+        "family_b": "division_zerodivision"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0005",
+        "family_a": "attribute_strip_attributeerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0005",
+        "family_b": "attribute_strip_attributeerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0005",
+        "family_a": "attribute_strip_attributeerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0029",
+        "family_b": "attribute_strip_attributeerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0006",
+        "family_a": "length_bare_except",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0006",
+        "family_b": "length_bare_except"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0006",
+        "family_a": "length_bare_except",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0030",
+        "family_b": "length_bare_except"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0007",
+        "family_a": "float_conversion_overflow",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0007",
+        "family_b": "float_conversion_overflow"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0007",
+        "family_a": "float_conversion_overflow",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0031",
+        "family_b": "float_conversion_overflow"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0008",
+        "family_a": "bytes_decode_unicode",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0008",
+        "family_b": "bytes_decode_unicode"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0008",
+        "family_a": "bytes_decode_unicode",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0032",
+        "family_b": "bytes_decode_unicode"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0009",
+        "family_a": "next_stopiteration",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0009",
+        "family_b": "next_stopiteration"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0009",
+        "family_a": "next_stopiteration",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0033",
+        "family_b": "next_stopiteration"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0011",
+        "family_a": "multiple_exception_types",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0011",
+        "family_b": "multiple_exception_types"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0011",
+        "family_a": "multiple_exception_types",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0035",
+        "family_b": "multiple_exception_types"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0012",
+        "family_a": "exception_scope_too_wide",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0012",
+        "family_b": "exception_scope_too_wide"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0012",
+        "family_a": "exception_scope_too_wide",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0036",
+        "family_b": "exception_scope_too_wide"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0013",
+        "family_a": "int_parse_valueerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0013",
+        "family_b": "int_parse_valueerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0013",
+        "family_a": "int_parse_valueerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0037",
+        "family_b": "int_parse_valueerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0014",
+        "family_a": "dict_lookup_keyerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0014",
+        "family_b": "dict_lookup_keyerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0014",
+        "family_a": "dict_lookup_keyerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0038",
+        "family_b": "dict_lookup_keyerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0015",
+        "family_a": "index_access_indexerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0015",
+        "family_b": "index_access_indexerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0015",
+        "family_a": "index_access_indexerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0039",
+        "family_b": "index_access_indexerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0016",
+        "family_a": "division_zerodivision",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0016",
+        "family_b": "division_zerodivision"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0016",
+        "family_a": "division_zerodivision",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0040",
+        "family_b": "division_zerodivision"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0017",
+        "family_a": "attribute_strip_attributeerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0017",
+        "family_b": "attribute_strip_attributeerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0017",
+        "family_a": "attribute_strip_attributeerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0041",
+        "family_b": "attribute_strip_attributeerror"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0018",
+        "family_a": "length_bare_except",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0018",
+        "family_b": "length_bare_except"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0018",
+        "family_a": "length_bare_except",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0042",
+        "family_b": "length_bare_except"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0019",
+        "family_a": "float_conversion_overflow",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0019",
+        "family_b": "float_conversion_overflow"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0020",
+        "family_a": "bytes_decode_unicode",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0020",
+        "family_b": "bytes_decode_unicode"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0021",
+        "family_a": "next_stopiteration",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0021",
+        "family_b": "next_stopiteration"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0023",
+        "family_a": "multiple_exception_types",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0023",
+        "family_b": "multiple_exception_types"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0024",
+        "family_a": "exception_scope_too_wide",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0024",
+        "family_b": "exception_scope_too_wide"
+      },
+      {
+        "pool_a": "development",
+        "task_a": "DEV-0025",
+        "family_a": "int_parse_valueerror",
+        "pool_b": "diagnosis",
+        "task_b": "DIAG-0001",
+        "family_b": "int_parse_valueerror"
+      }
+    ]
+  }
+}

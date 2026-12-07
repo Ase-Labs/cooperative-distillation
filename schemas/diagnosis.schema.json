@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cooperative-distillation diagnosis (plan section 7.1)",
+  "type": "object",
+  "required": [
+    "findings",
+    "primary_weakness",
+    "hypothesis",
+    "target_skill"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "target_skill",
+          "observed_failure",
+          "failure_category",
+          "severity",
+          "confidence",
+          "evidence"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_skill": {
+            "type": "string",
+            "minLength": 1
+          },
+          "student_answer": {
+            "type": "string"
+          },
+          "expected_behavior": {
+            "type": "string"
+          },
+          "observed_failure": {
+            "type": "string",
+            "minLength": 4
+          },
+          "failure_category": {
+            "type": "string",
+            "minLength": 2
+          },
+          "severity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    },
+    "primary_weakness": {
+      "type": "string",
+      "minLength": 2
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 8
+    },
+    "target_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planned_examples": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "teaching_strategy": {
+      "type": "string"
+    },
+    "expected_effect": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    }
+  }
+}

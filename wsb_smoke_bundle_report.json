@@ -1,0 +1,31 @@
+{
+  "marker": "TECHNICAL_SMOKE",
+  "claim": "technical execution only; no statement about model learning",
+  "backend": {
+    "backend": "windows_sandbox",
+    "security_level": "isolated",
+    "safe_for_real_runs": true,
+    "available": false,
+    "reason": "Windows Sandbox runs only on Windows; this is posix. Bundles can still be built and validated here, but not launched."
+  },
+  "executed": false,
+  "reason_not_executed": "Windows Sandbox runs only on Windows; this is posix. Bundles can still be built and validated here, but not launched.",
+  "bundle": {
+    "bundle_id": "wsb-smoke-20260803-214703-16627",
+    "root": "/tmp/cdist_wsb_ac82esd2",
+    "input_dir": "/tmp/cdist_wsb_ac82esd2/input",
+    "output_dir": "/tmp/cdist_wsb_ac82esd2/output",
+    "runtime_dir": "",
+    "wsb": "/tmp/cdist_wsb_ac82esd2/wsb-smoke-20260803-214703-16627.wsb",
+    "examples": 3,
+    "manifest_digest": "e1be76d56d08ed189af837b47864323b581b02880e9f1ba1b01199367c713365"
+  },
+  "bundle_audit": {
+    "ok": true,
+    "problems": [],
+    "input_dir": "/tmp/cdist_wsb_ac82esd2/input",
+    "examples": 3
+  },
+  "wsb": "/tmp/cdist_wsb_ac82esd2/wsb-smoke-20260803-214703-16627.wsb",
+  "next_step": "auf dem Windows-Zielsystem ausführen: python run.py wsb-smoke --runtime-dir <pfad> --runtime-digest <digest>"
+}

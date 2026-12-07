@@ -1,0 +1,10 @@
+# Core: the pipeline runs on the standard library alone except for the config reader.
+pyyaml>=6.0
+
+# Optional, only for the real LoRA rounds (v0.2.0). Install deliberately:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   pip install transformers>=4.44 peft>=0.11 accelerate>=0.30
+# Optional, for 4-bit students:
+#   pip install bitsandbytes
+# Optional, replaces the built-in schema validator with the reference one:
+#   pip install jsonschema

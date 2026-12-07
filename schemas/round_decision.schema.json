@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cooperative-distillation round decision (plan section 9 step 10)",
+  "type": "object",
+  "required": [
+    "status",
+    "reason_codes",
+    "metrics",
+    "thresholds",
+    "inputs_digest"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACCEPT",
+        "REPEAT",
+        "REVISE_DATA",
+        "REVISE_TRAINING",
+        "ROLLBACK",
+        "INCONCLUSIVE"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "explanation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "holm": {
+      "type": "object"
+    },
+    "thresholds": {
+      "type": "object"
+    },
+    "attribution": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keep_adapter": {
+      "type": "boolean"
+    },
+    "rollback": {
+      "type": "boolean"
+    },
+    "invalidated": {
+      "type": "boolean"
+    },
+    "inputs_digest": {
+      "type": "string",
+      "minLength": 16
+    },
+    "evidence_class": {
+      "type": "string",
+      "enum": [
+        "REAL",
+        "SIMULATION"
+      ]
+    }
+  }
+}

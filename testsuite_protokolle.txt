@@ -1,0 +1,64 @@
+Testsuite-Protokoll -- vollstaendig neu erzeugt auf dem Windows-Zielsystem
+==============================================================================
+Datum:              2026-08-04 03:33:18
+Plattform:          Windows-11-10.0.26200-SP0
+Python:             3.12.13
+Runner:             pytest 9.1.1
+Aufruf:             python -m pytest tests/<datei> -q (dateiweise, komplette
+                    Suite; test_cli_resume.py wegen 300s-Chunk-Limit in zwei
+                    Haelften von je 6 Tests gelaufen, Summe unten zusammengefuehrt)
+
+Datei                                       passed  failed  skipped    Dauer
+------------------------------------------------------------------------------
+test_adapter_chain.py                           13       0        0       1s
+test_approval_resume.py                         12       0        0      67s
+test_arm_d.py                                   13       0        0     135s
+test_arm_d_preregistration.py                    6       0        0       1s
+test_candidate_rollback.py                       4       0        0      25s
+test_candidate_state.py                         14       0        0       2s
+test_cli_resume.py                              12       0        0     346s
+test_cycle.py                                   17       0        0      31s
+test_data_quality.py                            22       0        0       1s
+test_decision_and_attribution.py                18       0        0       7s
+test_example_quality.py                          5       0        0       2s
+test_execution_backends.py                       9       0        5       2s
+test_execution_isolation.py                     17       0        0       1s
+test_execution_stress.py                         4       0        2      36s
+test_external_teachers.py                        8       0        0      10s
+test_holdout.py                                  7       0        0       1s
+test_hypothesis_contract.py                      5       0        0       1s
+test_infrastructure.py                          33       0        0     106s
+test_lora_encoding.py                           10       0        0       1s
+test_mixed_panel_mode.py                         3       0        0       1s
+test_proposal.py                                20       0        0       1s
+test_resource_arbiter_order.py                  13       0        0      57s
+test_retry_after.py                              3       0        0      10s
+test_session_fabric.py                          13       0        0       1s
+test_statistics.py                              19       0        0       1s
+test_student_identity.py                        13       0        0      17s
+test_teacher_config_hooks.py                     3       0        0       1s
+test_teacher_identity.py                         6       0        0       1s
+test_train_smoke.py                             19       0        0       1s
+test_training_config_passthrough.py              9       0        0      36s
+test_windows_sandbox.py                         22       0        0       4s
+------------------------------------------------------------------------------
+SUMME (31 Testdateien)                         372       0        7     902s
+
+Begruendete Skips:
+  5x test_execution_backends.py: docker execution not provable here:
+     the docker command is not installed (docker ist optional,
+     nicht erforderlich)
+  2x test_execution_stress.py: POSIX resource limits do not exist on
+     Windows (@posix_only -- RLIMIT_AS/RLIMIT_CPU existieren unter
+     Windows nicht; dokumentiert statt rot)
+
+Aenderungen seit dem Protokoll vom 2026-08-04 02:03:
+  +5 Tests in test_windows_sandbox.py (17 -> 22): das .wsb-Dokument ist jetzt
+  wohlgeformtes XML (der LogonCommand hatte ein rohes '&', das strikte Parser
+  den gesamten Befehl verwerfen laesst), und eine Preflight-Datei im
+  Ausgabeordner unterscheidet bei fehlendem result.json jetzt zwischen
+  Timeout, fehlgeschlagener Runtime-Kopie, nicht startendem Interpreter und
+  einer blockierenden Anwendungssteuerungsrichtlinie (WDAC) im Gast.
+
+Exitcode: 0
+ALL_DONE

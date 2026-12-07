@@ -1,0 +1,98 @@
+# Adaptive kooperative Mikro-Destillation — Versuchsdefinition
+#
+# Diese Werte sind Versuchsparameter, keine allgemeinen Wahrheiten (Plan §10).
+# Sie werden vor Runde 1 in runs/<id>/preregistration.json eingefroren und
+# gehasht. Änderungen während eines Laufs machen jede Runde ungültig — der
+# Controller erkennt das und setzt PREREGISTRATION_MISMATCH.
+
+experiment:
+  id: cooperative-distillation-001
+  target_skill: python_exception_handling
+  max_rounds: 5
+  examples_per_round:
+    minimum: 20
+    maximum: 60
+  human_approval_before_training: true
+  base_seed: 1000
+  # A = kein Training (Rauschgrenze), B = ein Lehrer, C = zwei Lehrer,
+  # D = allgemeiner Datensatz gleicher Größe aus dem eingefrorenen Bestand.
+  # D setzt voraus, dass datasets/generic_control/ existiert; sonst bricht der
+  # Lauf ab, statt still auf den Ein-Lehrer-Pfad zurückzufallen.
+  #   python run.py init-generic-control
+  control_arms: [A, B, C, D]
+
+evaluation:
+  # Erfolgsgrenzen aus Plan §10. Vor dem ersten echten Lauf mit Arm A prüfen:
+  # liegt die Rauschgrenze über minimum_target_gain, sind diese Werte zu scharf.
+  minimum_target_gain: 0.05
+  minimum_transfer_gain: 0.03
+  maximum_retention_loss: 0.02
+  alpha: 0.05
+  power: 0.80
+  require_significance: true
+  # Messstabilität: darüber wird die Runde INCONCLUSIVE statt geraten
+  max_pass_rate_sd: 0.05
+  max_flip_rate: 0.25
+  # Memorisierung: Anteil wörtlicher Übernahme aus den Trainingszielen
+  max_memorisation: 0.35
+  max_duplicate_share: 0.25
+  min_teacher_kappa: 0.20
+  bootstrap_iterations: 4000
+  bootstrap_seed: 20260730
+  repeat_runs: 3
+  workers: 4
+
+validation:
+  min_accepted: 16
+  max_chars: 4000
+  max_cluster_share: 0.25
+  near_duplicate_threshold: 0.80
+  max_mean_similarity: 0.45
+  min_distinct_difficulties: 2
+  require_execution: true
+
+proposal:
+  # Nutzen = w_target * Δ Ziel + w_transfer * Δ Transfer, Retention ist Nebenbedingung
+  w_target: 0.5
+  w_transfer: 0.5
+  # vorher weniger als so viele Runden: feste Leiter statt Surrogatmodell
+  min_observations: 3
+  candidates: 512
+
+sandbox:
+  timeout_seconds: 10.0
+  memory_mb: 1024
+
+# Wo modellgenerierter Code ausgeführt wird.
+#   windows_sandbox : Windows Sandbox, kein Netzwerk, Eingabe read-only,
+#                     eigener beschreibbarer Ausgabeordner, geprüfte
+#                     eingebettete CPython-Runtime. Standard auf dem Zielsystem.
+#   restricted_host : gehärteter lokaler Subprozess. Keine Sandbox. Für einen
+#                     echten Lauf verweigert, sofern nicht ausdrücklich
+#                     --allow-unsafe-host-execution gesetzt ist.
+#   docker          : optional, nicht erforderlich. Container ohne Netzwerk,
+#                     read-only root, gedroppte Capabilities, Grenzen.
+#   wsl             : Trennung, keine Isolation (Windows-Laufwerke unter /mnt,
+#                     gemeinsames Netz). Wie restricted_host behandelt.
+#
+# Für windows_sandbox muss runtime_dir auf eine geprüfte eingebettete
+# CPython-Installation zeigen. runtime_digest wird einmalig mit
+#   python run.py sandbox-runtime <pfad>
+# erzeugt und danach bei jedem Lauf gegengeprüft.
+execution:
+  backend: windows_sandbox
+  runtime_dir: ""
+  runtime_digest: ""
+  interpreter: python.exe
+  memory_mb: 2048
+  cpus: 1.0
+  # nur für backend: docker
+  image: python:3.11-slim
+  user: nobody
+
+paths:
+  datasets: datasets
+  runs: runs
+  adapters: models/adapters
+  protocols: protocols
+  schemas: schemas

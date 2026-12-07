@@ -1,0 +1,37 @@
+# Lehrer-Gremium für die vorhandene lokale Umgebung
+#
+# Verwendung (überschreibt config/teachers.yaml):
+#
+#   python run.py --config config/experiment.yaml \
+#                 --config config/teachers.local-ahmet.yaml \
+#                 --config config/student.yaml \
+#                 --config config/training.yaml doctor
+#
+# Diese Datei nimmt nichts an, was nicht schon läuft: Modus `external` heißt,
+# es wird kein Server gestartet und keiner gestoppt. Kein Port 8082.
+#
+# Der Preflight prüft trotzdem, dass hinter den beiden Adressen wirklich zwei
+# verschiedene Modelle antworten — zwei Gremiumsplätze auf demselben Server sind
+# kein Zwei-Lehrer-Versuch, sondern ein Modell im Selbstgespräch.
+
+panel:
+  mode: external
+  shared_port: 8080
+  autopilot_path: ""
+
+teachers:
+  teacher_a:
+    label: Granite local
+    base_url: "http://127.0.0.1:8080/v1"
+    port: 8080
+    model: server
+    timeout_seconds: 900
+    role_first_round: curriculum_designer
+
+  teacher_b:
+    label: Qwen local
+    base_url: "http://127.0.0.1:8081/v1"
+    port: 8081
+    model: server
+    timeout_seconds: 900
+    role_first_round: reviewer

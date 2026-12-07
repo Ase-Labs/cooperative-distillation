@@ -1,0 +1,49 @@
+{
+  "backend": {
+    "backend": "docker",
+    "security_level": "isolated",
+    "safe_for_real_runs": true,
+    "available": true,
+    "reason": "",
+    "image": "cdist-sandbox:py311"
+  },
+  "cases": {
+    "valid_example": {
+      "status": "passed",
+      "passed": 2,
+      "total": 2,
+      "backend": "docker",
+      "security_level": "isolated",
+      "accepted": true
+    },
+    "wrong_example": {
+      "status": "failed",
+      "passed": 1,
+      "total": 2,
+      "accepted": false,
+      "failed": [
+        "error"
+      ]
+    },
+    "timeout_example": {
+      "status": "timeout",
+      "accepted": false,
+      "elapsed": 13.2
+    },
+    "network_probe": {
+      "status": "failed",
+      "network_blocked": true,
+      "exceptions": [
+        "OSError"
+      ]
+    }
+  },
+  "seconds": 14.3,
+  "host_runner_used": false,
+  "verdict": {
+    "gültiges Beispiel": "akzeptiert",
+    "falsches Beispiel": "verworfen",
+    "Timeout-Beispiel": "verworfen",
+    "Netzwerk": "deaktiviert"
+  }
+}

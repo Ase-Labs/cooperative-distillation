@@ -1,0 +1,33 @@
+# Trainingsintervention
+#
+# backend: simulated  -> es wird kein Modell trainiert. Der vollständige
+#                        Mikrozyklus läuft, jedes Artefakt trägt
+#                        evidence_class: SIMULATION, jeder Bericht sagt es oben.
+#                        Das ist der Abnahmezustand aus Plan §23 und bleibt in v0.1.1 der
+#                        Standard.
+# backend: transformers_peft -> echter LoRA-Lauf (v0.2.0). Braucht torch,
+#                        transformers, peft, accelerate.
+#
+# Die Startwerte hier sind Sprosse 1 der vorregistrierten Leiter. Ab Runde 4
+# schlägt die Vorschlagslogik selbst vor; alle Vorschläge bleiben innerhalb
+# dieser Grenzen.
+
+training:
+  backend: simulated
+  method: lora
+  learning_rate: 0.0001
+  epochs: 2
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  batch_size: 2
+  gradient_accumulation: 4
+  max_sequence_length: 1024
+  warmup_ratio: 0.06
+  weight_decay: 0.0
+  seed: 42
+  validation_split: 0.15
+  gradient_checkpointing: true
+  load_in_4bit: false
+  max_grad_norm: 1.0

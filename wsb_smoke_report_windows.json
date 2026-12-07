@@ -1,0 +1,105 @@
+{
+  "marker": "TECHNICAL_SMOKE",
+  "claim": "technical execution only; no statement about model learning",
+  "backend": {
+    "backend": "windows_sandbox",
+    "security_level": "isolated",
+    "safe_for_real_runs": true,
+    "available": true,
+    "reason": "",
+    "runtime": {
+      "runtime_dir": "D:\\KimiData\\daimon-bundle\\runtime\\python\\cpython-3.12",
+      "interpreter": "python.exe",
+      "present": true,
+      "files": 3063,
+      "runtime_digest": "318eccc04812a21583f691197c697875be62003198580d1cbb868fa1f10bbe92",
+      "expected_digest": "318eccc04812a21583f691197c697875be62003198580d1cbb868fa1f10bbe92",
+      "digest_matches": true,
+      "interpreter_present": true,
+      "signature": {
+        "checked": true,
+        "status": "2",
+        "raw": "{\"Status\":2,\"SignerCertificate\":null}\n"
+      },
+      "problems": [],
+      "ok": true
+    }
+  },
+  "bundle": {
+    "bundle_id": "wsb-smoke-20260804-005401-23136",
+    "root": "C:\\Users\\<USER>\\AppData\\Local\\Temp\\cdist_wsb_h25oskbl",
+    "input_dir": "C:\\Users\\<USER>\\AppData\\Local\\Temp\\cdist_wsb_h25oskbl\\input",
+    "output_dir": "C:\\Users\\<USER>\\AppData\\Local\\Temp\\cdist_wsb_h25oskbl\\output",
+    "runtime_dir": "D:\\KimiData\\daimon-bundle\\runtime\\python\\cpython-3.12",
+    "wsb": "C:\\Users\\<USER>\\AppData\\Local\\Temp\\cdist_wsb_h25oskbl\\wsb-smoke-20260804-005401-23136.wsb",
+    "examples": 3,
+    "manifest_digest": "a90d68753c467b0b1564633c9c30832536f69c54436b54e022c53f1c1929c5bb"
+  },
+  "outcome": {
+    "bundle_id": "wsb-smoke-20260804-005401-23136",
+    "ok": false,
+    "runtime": {},
+    "problems": [
+      "the sandbox booted and the preflight ran, but the guest's application-control policy (user-mode code integrity is enforced inside Windows Sandbox on this machine) blocked the unsigned interpreter: Program 'python.exe' failed to run: Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiertAt line:1 char:530\r\n+ ... ed) { try { & 'C:\\local_runtime\\python.exe' --version *> $null; $pf.i ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.. Use a signed runtime or a host whose sandbox policy allows it"
+    ],
+    "accepted": [],
+    "rejected": [
+      "SMOKE-VALID",
+      "SMOKE-WRONG",
+      "SMOKE-TIMEOUT"
+    ],
+    "examples": [
+      {
+        "example_id": "SMOKE-VALID",
+        "syntax_valid": false,
+        "tests_run": 0,
+        "tests_passed": 0,
+        "timeout": false,
+        "exit_code": null,
+        "accepted": false,
+        "reasons": [
+          "no sandbox result"
+        ]
+      },
+      {
+        "example_id": "SMOKE-WRONG",
+        "syntax_valid": false,
+        "tests_run": 0,
+        "tests_passed": 0,
+        "timeout": false,
+        "exit_code": null,
+        "accepted": false,
+        "reasons": [
+          "no sandbox result"
+        ]
+      },
+      {
+        "example_id": "SMOKE-TIMEOUT",
+        "syntax_valid": false,
+        "tests_run": 0,
+        "tests_passed": 0,
+        "timeout": false,
+        "exit_code": null,
+        "accepted": false,
+        "reasons": [
+          "no sandbox result"
+        ]
+      }
+    ]
+  },
+  "preflight": {
+    "preflight": 1,
+    "os_build": 26100,
+    "usermode_ci": 2,
+    "runtime_copied": true,
+    "interpreter_ok": false,
+    "interpreter_error": "Program 'python.exe' failed to run: Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiertAt line:1 char:530\r\n+ ... ed) { try { & 'C:\\local_runtime\\python.exe' --version *> $null; $pf.i ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~."
+  },
+  "verdict": {
+    "gültiges Beispiel": "FEHLER",
+    "falsches Beispiel": "verworfen",
+    "Timeout-Beispiel": "verworfen",
+    "Netzwerk": "deaktiviert (per .wsb-Konfiguration)",
+    "Runtime-Integrität": "NICHT BESTÄTIGT"
+  }
+}

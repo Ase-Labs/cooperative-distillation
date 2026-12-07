@@ -1,0 +1,57 @@
+{
+  "contamination_checked": true,
+  "contamination_dropped": [
+    "GEN-0040",
+    "GEN-0042",
+    "GEN-0053",
+    "GEN-0058",
+    "GEN-0120",
+    "GEN-0122",
+    "GEN-0133",
+    "GEN-0138",
+    "GEN-0200",
+    "GEN-0202",
+    "GEN-0213",
+    "GEN-0218",
+    "GEN-0280",
+    "GEN-0282",
+    "GEN-0293",
+    "GEN-0298",
+    "GEN-0360",
+    "GEN-0362",
+    "GEN-0373",
+    "GEN-0378",
+    "GEN-0440",
+    "GEN-0442",
+    "GEN-0453",
+    "GEN-0458"
+  ],
+  "created_at": "2026-07-30T05:59:37Z",
+  "diagnosis_inputs": [],
+  "difficulty_histogram": {
+    "1": 132,
+    "2": 119,
+    "3": 100,
+    "4": 125
+  },
+  "digest": "cc63c95aaa630489ce72e424f099ffea9d6a19d66dc6835f3b85e100934fbcb4",
+  "examples": 476,
+  "generated_before_experiment": true,
+  "note": "Built by enumeration from a fixed catalogue. No student diagnosis, no failure clusters, no round hypothesis of any other arm entered this bank.",
+  "purpose": "generic_control",
+  "schema": "cooperative-distillation-generic-control-v1",
+  "shape_histogram": {
+    "helper": 120,
+    "loop": 120,
+    "single": 140,
+    "table": 96
+  },
+  "student_diagnosis_used": false,
+  "target_skill": "python_exception_handling",
+  "type_histogram": {
+    "counterexample": 96,
+    "direct_solution": 152,
+    "error_correction": 152,
+    "transfer": 76
+  }
+}

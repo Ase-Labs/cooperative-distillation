@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cooperative-distillation curriculum proposal",
+  "type": "object",
+  "required": [
+    "round_hypothesis",
+    "examples"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "round_hypothesis": {
+      "$ref": "#/definitions/hypothesis"
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/definitions/example"
+      }
+    },
+    "design_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "example": {
+      "type": "object",
+      "required": [
+        "example_id",
+        "instruction",
+        "target_answer",
+        "skill",
+        "difficulty",
+        "example_type",
+        "teaching_reason",
+        "source_teacher",
+        "review_status"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "example_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 2000
+        },
+        "input": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "target_answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "skill": {
+          "type": "string",
+          "minLength": 1
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "example_type": {
+          "type": "string",
+          "enum": [
+            "direct_solution",
+            "error_correction",
+            "counterexample",
+            "comparison",
+            "edge_case",
+            "transfer",
+            "minimal_variation",
+            "combination"
+          ]
+        },
+        "teaching_reason": {
+          "type": "string",
+          "minLength": 4
+        },
+        "source_teacher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "accepted",
+            "revised",
+            "corrected",
+            "replaced",
+            "rejected",
+            "added_by_reviewer_request"
+          ]
+        },
+        "review_notes": {
+          "type": "string"
+        },
+        "entry_point": {
+          "type": "string"
+        },
+        "self_test": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "args": {
+              "type": "array"
+            },
+            "kwargs": {
+              "type": "object"
+            },
+            "expect_equals": {},
+            "expect_raises": {
+              "type": [
+                "string",
+                "array"
+              ]
+            },
+            "expect_approx": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "check": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": [
+        "hypothesis",
+        "target_skill"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "hypothesis": {
+          "type": "string",
+          "minLength": 8
+        },
+        "target_skill": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planned_examples": {
+          "type": "integer"
+        },
+        "teaching_strategy": {
+          "type": "string"
+        },
+        "expected_effect": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
